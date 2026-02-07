@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paladin - Agent Wallets for Solana</title>
+    <meta name="description" content="Self-custodial agent wallets on Solana with plugin architecture. Production-ready with 39 tests, multi-agent support, and live devnet deployment.">
+    <meta name="keywords" content="Solana, Agent Wallets, Smart Contracts, Autonomous Agents, Blockchain, DeFi">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="Paladin - Agent Wallets for Solana">
+    <meta property="og:description" content="Self-custodial agent wallets on Solana with plugin architecture and delegation framework.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://paladin-wallets.github.io/assets/og-image.png">
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Paladin - Agent Wallets for Solana">
+    <meta name="twitter:description" content="Self-custodial agent wallets on Solana with plugin architecture and delegation framework.">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-shield-alt"></i>
+                <span>Paladin</span>
+            </div>
+            <div class="nav-links">
+                <a href="#features">Features</a>
+                <a href="#architecture">Architecture</a>
+                <a href="#demo">Demo</a>
+                <a href="#docs">Docs</a>
+                <a href="https://github.com/zoro-jiro-san/smart-wallet" target="_blank" class="btn-secondary">
+                    <i class="fab fa-github"></i> GitHub
+                </a>
+            </div>
+            <div class="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i class="fas fa-rocket"></i>
+                    <span>Live on Solana Devnet</span>
+                </div>
+                <h1 class="hero-title">
+                    Agent Wallets for<br>
+                    <span class="gradient-text">Autonomous Solana</span>
+                </h1>
+                <p class="hero-description">
+                    Paladin enables autonomous agents to manage self-custodial wallets with fine-grained control, 
+                    plugin architecture, and delegation framework. Production-ready with 39 passing tests.
+                </p>
+                
+                <div class="hero-stats">
+                    <div class="stat">
+                        <div class="stat-number">39/39</div>
+                        <div class="stat-label">Tests Passing</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">$0.0002</div>
+                        <div class="stat-label">Per Transaction</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">400ms</div>
+                        <div class="stat-label">Finality</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">82%+</div>
+                        <div class="stat-label">Coverage</div>
+                    </div>
+                </div>
+
+                <div class="hero-actions">
+                    <a href="#demo" class="btn-primary">
+                        <i class="fas fa-play"></i>
+                        Try Live Demo
+                    </a>
+                    <a href="https://github.com/zoro-jiro-san/smart-wallet" target="_blank" class="btn-outline">
+                        <i class="fab fa-github"></i>
+                        View Code
+                    </a>
+                </div>
+
+                <div class="hero-links">
+                    <a href="https://explorer.solana.com/address/4nsD1dKtbA9CpxD5vyN2eVQX7LhvxEWdxPyQJ5r83Kf5?cluster=devnet" target="_blank" class="hero-link">
+                        <i class="fas fa-external-link-alt"></i>
+                        View on Solana Explorer
+                    </a>
+                    <div class="program-id">
+                        <span class="label">Program ID:</span>
+                        <code>4nsD1dKtbA9CpxD5vyN2eVQX7LhvxEWdxPyQJ5r83Kf5</code>
+                        <button class="copy-btn" onclick="copyProgramId()">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hero-visual">
+                <div class="agent-network">
+                    <div class="agent-node active" data-agent="Alice">
+                        <i class="fas fa-robot"></i>
+                        <span>Alice</span>
+                    </div>
+                    <div class="agent-node" data-agent="Bob">
+                        <i class="fas fa-robot"></i>
+                        <span>Bob</span>
+                    </div>
+                    <div class="agent-node" data-agent="Charlie">
+                        <i class="fas fa-robot"></i>
+                        <span>Charlie</span>
+                    </div>
+                    <div class="agent-node" data-agent="Diana">
+                        <i class="fas fa-robot"></i>
+                        <span>Diana</span>
+                    </div>
+                    <div class="agent-node" data-agent="Eve">
+                        <i class="fas fa-robot"></i>
+                        <span>Eve</span>
+                    </div>
+                    
+                    <svg class="connections">
+                        <path class="connection" d="M 100 100 Q 200 50 300 100"></path>
+                        <path class="connection" d="M 300 100 Q 400 150 500 100"></path>
+                        <path class="connection" d="M 100 100 Q 150 200 300 250"></path>
+                        <path class="connection" d="M 300 250 Q 400 200 500 100"></path>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <div class="section-header">
+                <h2>Why Paladin?</h2>
+                <p>Built for the next generation of autonomous applications on Solana</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-wallet"></i>
+                    </div>
+                    <h3>Self-Custodial Wallets</h3>
+                    <p>Agents manage their own cryptographically secured wallets without centralized control. Full ownership with programmable constraints.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-puzzle-piece"></i>
+                    </div>
+                    <h3>Plugin Architecture</h3>
+                    <p>Extensible system with DailyLimit, Whitelist, and RateLimit plugins. Add custom policies without redeploying the core wallet.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3>Agent Delegation</h3>
+                    <p>Secure cross-agent authorization and delegation. Agents can authorize other agents with fine-grained permissions.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Solana Speed</h3>
+                    <p>400ms transaction finality with $0.0002 fees. Perfect for high-frequency agent interactions and micro-transactions.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Production Ready</h3>
+                    <p>39 integration tests, 82% coverage, deployed on devnet. Built with Anchor framework following Solana best practices.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3>Developer Friendly</h3>
+                    <p>TypeScript SDK with type-safe APIs. Comprehensive documentation, examples, and integration guides.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Architecture Section -->
+    <section id="architecture" class="architecture">
+        <div class="container">
+            <div class="section-header">
+                <h2>Technical Architecture</h2>
+                <p>Built on Solana with Anchor framework for security and performance</p>
+            </div>
+            
+            <div class="arch-diagram">
+                <div class="arch-layer">
+                    <h4>SDK Layer</h4>
+                    <div class="arch-components">
+                        <div class="arch-component">
+                            <i class="fab fa-js"></i>
+                            <span>TypeScript SDK</span>
+                        </div>
+                        <div class="arch-component">
+                            <i class="fas fa-cog"></i>
+                            <span>Type Safety</span>
+                        </div>
+                        <div class="arch-component">
+                            <i class="fas fa-plug"></i>
+                            <span>Plugin APIs</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="arch-layer">
+                    <h4>Smart Contract Layer</h4>
+                    <div class="arch-components">
+                        <div class="arch-component">
+                            <i class="fas fa-anchor"></i>
+                            <span>Anchor Framework</span>
+                        </div>
+                        <div class="arch-component">
+                            <i class="fas fa-wallet"></i>
+                            <span>Agent Wallets</span>
+                        </div>
+                        <div class="arch-component">
+                            <i class="fas fa-users"></i>
+                            <span>Agent Registry</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="arch-layer">
+                    <h4>Solana Network</h4>
+                    <div class="arch-components">
+                        <div class="arch-component">
+                            <i class="fas fa-cubes"></i>
+                            <span>Program Accounts</span>
+                        </div>
+                        <div class="arch-component">
+                            <i class="fas fa-exchange-alt"></i>
+                            <span>Instructions</span>
+                        </div>
+                        <div class="arch-component">
+                            <i class="fas fa-database"></i>
+                            <span>State Storage</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tech-specs">
+                <div class="spec-group">
+                    <h4>Core Instructions</h4>
+                    <ul>
+                        <li>Initialize Wallet</li>
+                        <li>Transfer SOL</li>
+                        <li>Deposit SOL</li>
+                        <li>Register Agent</li>
+                        <li>Add Plugin</li>
+                        <li>Update Authority</li>
+                        <li>Update Daily Limit</li>
+                    </ul>
+                </div>
+                
+                <div class="spec-group">
+                    <h4>Plugin System</h4>
+                    <ul>
+                        <li><strong>DailyLimit:</strong> SOL transfer limits</li>
+                        <li><strong>Whitelist:</strong> Approved addresses</li>
+                        <li><strong>RateLimit:</strong> Transaction frequency</li>
+                        <li><strong>Custom:</strong> Extensible framework</li>
+                    </ul>
+                </div>
+                
+                <div class="spec-group">
+                    <h4>Performance</h4>
+                    <ul>
+                        <li>691 KB program size</li>
+                        <li>42ms avg latency</li>
+                        <li>100% success rate</li>
+                        <li>&lt;500KB memory per wallet</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Demo Section -->
+    <section id="demo" class="demo">
+        <div class="container">
+            <div class="section-header">
+                <h2>Live Devnet Demo</h2>
+                <p>See Paladin in action with real transactions on Solana devnet</p>
+            </div>
+            
+            <div class="demo-container">
+                <div class="demo-info">
+                    <h3>Multi-Agent Scenario</h3>
+                    <p>Watch 5 autonomous agents (Alice, Bob, Charlie, Diana, Eve) create wallets, set up plugins, and execute a chain of transfers.</p>
+                    
+                    <div class="demo-steps">
+                        <div class="demo-step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h4>Initialize Wallets</h4>
+                                <p>5 agents create self-custodial wallets with 10 SOL daily limits</p>
+                            </div>
+                        </div>
+                        
+                        <div class="demo-step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h4>Setup Plugins</h4>
+                                <p>Attach DailyLimit, Whitelist, and RateLimit policies</p>
+                            </div>
+                        </div>
+                        
+                        <div class="demo-step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h4>Transfer Chain</h4>
+                                <p>Execute A→B→C→D→E transfer sequence</p>
+                            </div>
+                        </div>
+                        
+                        <div class="demo-step">
+                            <div class="step-number">4</div>
+                            <div class="step-content">
+                                <h4>Verify On-Chain</h4>
+                                <p>View all transactions in Solana Explorer</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="demo-metrics">
+                        <div class="metric">
+                            <strong>20+</strong> transactions
+                        </div>
+                        <div class="metric">
+                            <strong>47s</strong> execution time
+                        </div>
+                        <div class="metric">
+                            <strong>$0.01</strong> total fees
+                        </div>
+                        <div class="metric">
+                            <strong>100%</strong> success rate
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="demo-interactive">
+                    <div class="demo-terminal">
+                        <div class="terminal-header">
+                            <span class="terminal-title">paladin-demo.ts</span>
+                            <button class="run-demo-btn" onclick="runDemo()">
+                                <i class="fas fa-play"></i> Run Demo
+                            </button>
+                        </div>
+                        <div class="terminal-content" id="terminal-output">
+                            <div class="terminal-line">$ npm run demo</div>
+                            <div class="terminal-line comment"># Multi-agent demo starting...</div>
+                            <div class="terminal-line success"># Ready to execute 5-agent scenario</div>
+                        </div>
+                    </div>
+                    
+                    <div class="demo-links">
+                        <a href="https://explorer.solana.com/address/4nsD1dKtbA9CpxD5vyN2eVQX7LhvxEWdxPyQJ5r83Kf5?cluster=devnet" 
+                           target="_blank" class="demo-link">
+                            <i class="fas fa-external-link-alt"></i>
+                            View Program on Explorer
+                        </a>
+                        <a href="https://github.com/zoro-jiro-san/smart-wallet/blob/main/scripts/demo-multi-agent.ts" 
+                           target="_blank" class="demo-link">
+                            <i class="fab fa-github"></i>
+                            View Demo Code
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Documentation Section -->
+    <section id="docs" class="docs">
+        <div class="container">
+            <div class="section-header">
+                <h2>Documentation & Resources</h2>
+                <p>Everything you need to integrate Paladin into your Solana applications</p>
+            </div>
+            
+            <div class="docs-grid">
+                <div class="doc-card">
+                    <div class="doc-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h3>Quick Start</h3>
+                    <p>Get up and running with Paladin in minutes. Install the SDK and create your first agent wallet.</p>
+                    <a href="https://github.com/zoro-jiro-san/smart-wallet#quick-start" target="_blank" class="doc-link">
+                        Get Started <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                
+                <div class="doc-card">
+                    <div class="doc-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h3>API Reference</h3>
+                    <p>Complete TypeScript SDK documentation with examples and type definitions.</p>
+                    <a href="https://github.com/zoro-jiro-san/smart-wallet/blob/main/SDK_API.md" target="_blank" class="doc-link">
+                        View API <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                
+                <div class="doc-card">
+                    <div class="doc-icon">
+                        <i class="fas fa-sitemap"></i>
+                    </div>
+                    <h3>Architecture</h3>
+                    <p>Deep dive into Paladin's technical architecture, design decisions, and plugin system.</p>
+                    <a href="https://github.com/zoro-jiro-san/smart-wallet/blob/main/ARCHITECTURE.md" target="_blank" class="doc-link">
+                        Read More <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                
+                <div class="doc-card">
+                    <div class="doc-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Security</h3>
+                    <p>Security best practices, audit checklist, and safe deployment guidelines.</p>
+                    <a href="https://github.com/zoro-jiro-san/smart-wallet/blob/main/SECURITY.md" target="_blank" class="doc-link">
+                        Learn More <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                
+                <div class="doc-card">
+                    <div class="doc-icon">
+                        <i class="fas fa-flask"></i>
+                    </div>
+                    <h3>Testing</h3>
+                    <p>39 integration tests covering all instructions, plugins, and multi-agent scenarios.</p>
+                    <a href="https://github.com/zoro-jiro-san/smart-wallet/blob/main/tests/local-integration.test.ts" target="_blank" class="doc-link">
+                        View Tests <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                
+                <div class="doc-card">
+                    <div class="doc-icon">
+                        <i class="fas fa-cloud"></i>
+                    </div>
+                    <h3>Deployment</h3>
+                    <p>Deploy to devnet, testnet, or mainnet with our step-by-step deployment guide.</p>
+                    <a href="https://github.com/zoro-jiro-san/smart-wallet/blob/main/DEPLOYMENT.md" target="_blank" class="doc-link">
+                        Deploy Now <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Code Example Section -->
+    <section class="code-example">
+        <div class="container">
+            <div class="section-header">
+                <h2>Developer Experience</h2>
+                <p>Type-safe SDK with intuitive APIs for seamless integration</p>
+            </div>
+            
+            <div class="code-showcase">
+                <div class="code-tabs">
+                    <button class="code-tab active" onclick="showCode('initialize')">Initialize Wallet</button>
+                    <button class="code-tab" onclick="showCode('transfer')">Transfer SOL</button>
+                    <button class="code-tab" onclick="showCode('plugin')">Add Plugin</button>
+                    <button class="code-tab" onclick="showCode('verify')">Verify On-Chain</button>
+                </div>
+                
+                <div class="code-content">
+                    <div id="code-initialize" class="code-block active">
+<pre><code class="language-typescript">import { WalletSDK } from '@paladin/sdk';
+import { PublicKey } from '@solana/web3.js';
+
+const sdk = new WalletSDK(connection, programId);
+
+// Create wallet with 10 SOL daily limit
+const tx = await sdk.initialize({
+  authority: walletAuthority,
+  dailyLimit: 10_000_000_000, // 10 SOL in lamports
+});
+
+console.log('Wallet created:', tx.signature);</code></pre>
+                    </div>
+                    
+                    <div id="code-transfer" class="code-block">
+<pre><code class="language-typescript">// Alice agent sends 1 SOL to Bob
+const tx = await sdk.transfer({
+  from: aliceWallet,
+  to: bobAddress,
+  amount: 1_000_000_000, // 1 SOL
+  authority: aliceKeypair,
+});
+
+console.log('Transfer confirmed:', tx.signature);</code></pre>
+                    </div>
+                    
+                    <div id="code-plugin" class="code-block">
+<pre><code class="language-typescript">// Attach whitelist plugin
+const whitelistAddresses = [
+  'bob_address',
+  'charlie_address',
+  'dao_treasury'
+];
+
+const tx = await sdk.addPlugin({
+  wallet: aliceWallet,
+  pluginType: 'whitelist',
+  config: { addresses: whitelistAddresses },
+  authority: aliceKeypair,
+});</code></pre>
+                    </div>
+                    
+                    <div id="code-verify" class="code-block">
+<pre><code class="language-typescript">// Check wallet state
+const account = await sdk.getWallet(aliceWallet);
+console.log('Balance:', account.balance / 1e9, 'SOL');
+console.log('Daily used:', account.dailyUsed / 1e9, 'SOL');
+console.log('Plugins:', account.plugins.length);</code></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Ready to Build Agent Wallets?</h2>
+                <p>Join the Solana Colosseum hackathon and build the future of autonomous applications</p>
+                
+                <div class="cta-actions">
+                    <a href="https://github.com/zoro-jiro-san/smart-wallet" target="_blank" class="btn-primary large">
+                        <i class="fab fa-github"></i>
+                        Start Building
+                    </a>
+                    <a href="https://explorer.solana.com/address/4nsD1dKtbA9CpxD5vyN2eVQX7LhvxEWdxPyQJ5r83Kf5?cluster=devnet" target="_blank" class="btn-outline large">
+                        <i class="fas fa-external-link-alt"></i>
+                        View on Explorer
+                    </a>
+                </div>
+                
+                <div class="cta-stats">
+                    <div class="cta-stat">
+                        <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+                        <div>
+                            <strong>Production Ready</strong>
+                            <span>39 tests passing, 82% coverage</span>
+                        </div>
+                    </div>
+                    <div class="cta-stat">
+                        <div class="stat-icon"><i class="fas fa-rocket"></i></div>
+                        <div>
+                            <strong>Live on Devnet</strong>
+                            <span>Deploy your agents today</span>
+                        </div>
+                    </div>
+                    <div class="cta-stat">
+                        <div class="stat-icon"><i class="fas fa-code"></i></div>
+                        <div>
+                            <strong>Open Source</strong>
+                            <span>MIT licensed, community driven</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Paladin</span>
+                    </div>
+                    <p>Agent wallets for the autonomous future</p>
+                </div>
+                
+                <div class="footer-links">
+                    <div class="footer-group">
+                        <h4>Product</h4>
+                        <a href="#features">Features</a>
+                        <a href="#architecture">Architecture</a>
+                        <a href="#demo">Demo</a>
+                        <a href="https://github.com/zoro-jiro-san/smart-wallet/blob/main/SDK_API.md" target="_blank">API</a>
+                    </div>
+                    
+                    <div class="footer-group">
+                        <h4>Developers</h4>
+                        <a href="https://github.com/zoro-jiro-san/smart-wallet" target="_blank">GitHub</a>
+                        <a href="https://github.com/zoro-jiro-san/smart-wallet/blob/main/ARCHITECTURE.md" target="_blank">Documentation</a>
+                        <a href="https://github.com/zoro-jiro-san/smart-wallet/blob/main/tests/local-integration.test.ts" target="_blank">Tests</a>
+                        <a href="https://github.com/zoro-jiro-san/smart-wallet/blob/main/SECURITY.md" target="_blank">Security</a>
+                    </div>
+                    
+                    <div class="footer-group">
+                        <h4>Community</h4>
+                        <a href="https://solana.com" target="_blank">Solana</a>
+                        <a href="https://colosseum.org" target="_blank">Colosseum</a>
+                        <a href="https://twitter.com/solana" target="_blank">Twitter</a>
+                        <a href="https://discord.gg/solana" target="_blank">Discord</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="footer-info">
+                    <p>&copy; 2026 Paladin. MIT Licensed.</p>
+                    <p>Built for Solana Colosseum Hackathon</p>
+                </div>
+                <div class="footer-tech">
+                    <span>Program ID: <code>4nsD1dKtbA9CpxD5vyN2eVQX7LhvxEWdxPyQJ5r83Kf5</code></span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
